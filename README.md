@@ -38,14 +38,14 @@ npm run build
 
 - Tokens are encrypted in IndexedDB; the password is never persisted.
 - The client-side password is a convenience gate, not server auth. The private repo + token permissions are the real security boundary.
-- Never commit tokens. The public `fileshare-ui` Pages repo must stay credential-free.
+- Never commit tokens. The public Pages repo must stay credential-free.
 
 ## Deploy to GitHub Pages
 
-1. Push this repo as `fileshare-ui` (public for GitHub Free Pages).
+1. Push this repo to GitHub (public for GitHub Free Pages). Any repo name works: the workflow builds with `BASE_PATH=/<repo-name>`.
 2. In repo **Settings → Pages**, set Source to **GitHub Actions**.
 3. The workflow in `.github/workflows/deploy.yml` builds and deploys on push to `main`.
-4. App URL: `https://<user>.github.io/fileshare-ui/`
+4. App URL: `https://<user>.github.io/<repo-name>/`
 
 ## Repository layout (storage)
 

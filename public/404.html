@@ -5,11 +5,12 @@
     <title>FileShare</title>
     <script>
       // GitHub Pages SPA fallback: redirect into the app basename with path preserved.
+      // Project sites live at /<repo-name>/, so the base is the first path segment.
       sessionStorage.setItem(
         'fileshare-redirect',
         location.pathname + location.search + location.hash,
       )
-      location.replace('/fileshare-ui/')
+      location.replace('/' + location.pathname.split('/')[1] + '/')
     </script>
   </head>
   <body></body>

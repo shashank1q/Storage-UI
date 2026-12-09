@@ -3,9 +3,10 @@ import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
-const BASE = '/fileshare-ui'
+/** GitHub Pages serves a project site at /<repo-name>/; the deploy workflow sets BASE_PATH to match. */
+const BASE = (process.env.BASE_PATH ?? '/fileshare-ui').replace(/\/+$/, '')
 
-/** Redirect /fileshare-ui → /fileshare-ui/ so Vite base path works on refresh. */
+/** Redirect /<base> → /<base>/ so Vite base path works on refresh. */
 function redirectBasePath(): Plugin {
   return {
     name: 'redirect-fileshare-base',
