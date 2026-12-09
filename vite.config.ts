@@ -3,8 +3,11 @@ import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
-/** GitHub Pages serves a project site at /<repo-name>/; the deploy workflow sets BASE_PATH to match. */
-const BASE = (process.env.BASE_PATH ?? '/fileshare-ui').replace(/\/+$/, '')
+/**
+ * GitHub Pages serves a project site at /<repo-name>/; the deploy workflow sets BASE_PATH to match.
+ * Vercel serves the site at the domain root and sets VERCEL=1 during its builds.
+ */
+const BASE = (process.env.BASE_PATH ?? (process.env.VERCEL ? '/' : '/fileshare-ui')).replace(/\/+$/, '')
 
 /** Redirect /<base> → /<base>/ so Vite base path works on refresh. */
 function redirectBasePath(): Plugin {

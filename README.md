@@ -47,6 +47,10 @@ npm run build
 3. The workflow in `.github/workflows/deploy.yml` builds and deploys on push to `main`.
 4. App URL: `https://<user>.github.io/<repo-name>/`
 
+## Deploy to Vercel
+
+Import the repo in Vercel. `vercel.json` sets the Vite build, the `dist` output and the SPA rewrite, and the build serves the app from `/` automatically (Vercel sets `VERCEL=1`).
+
 ## Repository layout (storage)
 
 ```text
