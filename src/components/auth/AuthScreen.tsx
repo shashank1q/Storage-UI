@@ -111,10 +111,6 @@ export function AuthScreen() {
           </li>
           <li className="flex gap-2">
             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-            Large files split into 16&nbsp;MB chunks automatically
-          </li>
-          <li className="flex gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
             Fine-grained PAT — one private repo only
           </li>
           <li>

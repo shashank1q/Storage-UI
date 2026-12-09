@@ -6,7 +6,7 @@ Frontend-only file storage and sharing app that uses **your private GitHub repos
 
 - Connect your own GitHub account and private storage repository
 - Single application password unlocks the UI and decrypts the saved token (AES-256-GCM + PBKDF2)
-- Upload any file format; files larger than 16 MB are split into chunks automatically
+- Upload any file format; downloads are verified with a checksum
 - Download reconstructs the original file with checksum verification
 - Google Drive–inspired folders, breadcrumbs, search, sort, grid/list views
 - Lazy loading: only the current folder metadata is fetched
@@ -28,7 +28,7 @@ npm run build
 
 ## GitHub setup (per user)
 
-1. Create a **private** repository (e.g. `my-drive`).
+1. Create a **private** repository (e.g. `fileshare-storage`).
 2. Create a **fine-grained Personal Access Token**:
    - Repository access: only that storage repository
    - Permissions: **Contents** (read/write), **Metadata** (read-only)
@@ -52,8 +52,6 @@ npm run build
 Import the repo in Vercel. `vercel.json` sets the Vite build, the `dist` output and the SPA rewrite, and the build serves the app from `/` automatically (Vercel sets `VERCEL=1`).
 
 ## Repository layout (storage)
-
-The `.fileshare/` folder name is kept from before the project was renamed to GitDrive, so existing drives keep working.
 
 ```text
 .fileshare/

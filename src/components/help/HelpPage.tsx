@@ -76,8 +76,7 @@ export function HelpPage() {
                 There is no {APP_NAME} server, and nothing is sent anywhere except to GitHub.
               </li>
               <li>
-                Large files are split into 16&nbsp;MB pieces automatically and put back together
-                when you download them.
+                Upload any file type, and download it back whenever you need it.
               </li>
               <li>
                 You connect with a GitHub <em>access token</em>. {APP_NAME} encrypts it in this
@@ -273,7 +272,7 @@ export function HelpPage() {
                 token". Create a new token (Step 2) and paste it in <em>Settings</em>.
               </Callout>
               <Callout tone="info" title="Don't edit the repository by hand">
-                {APP_NAME} keeps an index in the <Code>.fileshare/</Code> folder and file pieces in{' '}
+                {APP_NAME} keeps an index in the <Code>.fileshare/</Code> folder and file data in{' '}
                 <Code>data/</Code>. Renaming or deleting these on GitHub can corrupt your drive.
               </Callout>
               <Callout tone="info" title="Mind the repository size">
