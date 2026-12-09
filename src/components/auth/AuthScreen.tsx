@@ -297,11 +297,6 @@ export function AuthScreen() {
               </form>
             )}
           </div>
-
-          <p className="mt-3 hidden text-center text-xs text-slate-400 lg:block">
-            Never commit tokens. Use Contents (read/write) + Metadata (read) on one
-            private repository.
-          </p>
         </div>
       </div>
     </div>
