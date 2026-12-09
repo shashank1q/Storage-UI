@@ -14,7 +14,7 @@ import {
   Workspace,
 } from '../services/workspace'
 import { GitHubError, sanitizeErrorMessage } from '../github/errors'
-import type { FileShareStorage } from '../github/storage'
+import type { GitDriveStorage } from '../github/storage'
 import { IdbMetaStore, scopeFor } from '../services/metaCache'
 import type { ReadChunk } from '../services/preview'
 import { dropFinished } from '../services/transfers'
@@ -33,9 +33,9 @@ import type {
 const FOLDER_KEY = 'fileshare-folder'
 
 /** One workspace per storage instance, even when effects run twice (StrictMode). */
-const workspaces = new WeakMap<FileShareStorage, Promise<Workspace>>()
+const workspaces = new WeakMap<GitDriveStorage, Promise<Workspace>>()
 
-function openWorkspace(storage: FileShareStorage): Promise<Workspace> {
+function openWorkspace(storage: GitDriveStorage): Promise<Workspace> {
   let promise = workspaces.get(storage)
   if (!promise) {
     promise = Workspace.open(storage, new IdbMetaStore(scopeFor(storage.getConfig())))

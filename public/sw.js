@@ -1,7 +1,7 @@
-// Serves FileShare video previews. The page owns the GitHub token and the chunk
+// Serves GitDrive video previews. The page owns the GitHub token and the chunk
 // data; this worker only turns the player's byte-range requests into questions
 // for the page and wraps the answers as HTTP 206 responses.
-const STREAM_PATH = '/__fileshare_stream/'
+const STREAM_PATH = '/__gitdrive_stream/'
 const ANSWER_TIMEOUT_MS = 5 * 60 * 1000
 
 self.addEventListener('install', () => self.skipWaiting())
@@ -29,7 +29,7 @@ async function serve(event, streamId) {
   }
 
   for (const client of candidates) {
-    const reply = await ask(client, { type: 'fileshare-stream', streamId, range })
+    const reply = await ask(client, { type: 'gitdrive-stream', streamId, range })
     if (reply && !reply.unknown) return toResponse(reply)
   }
   return new Response('Preview stream not found', { status: 404 })

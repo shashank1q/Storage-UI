@@ -12,7 +12,7 @@ import {
 import { createFileId, createFolderId, chunkFileName } from '../lib/ids'
 import { calculateChunkCount, splitFile } from '../lib/chunking'
 import { sha256Blob } from '../lib/crypto'
-import { emptyRoot, type FileShareStorage } from '../github/storage'
+import { emptyRoot, type GitDriveStorage } from '../github/storage'
 import { GitHubError, sanitizeErrorMessage } from '../github/errors'
 import type { MetaStore } from './metaCache'
 import { ChunkCache } from './chunkCache'
@@ -104,7 +104,7 @@ export class Workspace {
   /** Builds the small preview saved with each uploaded image/video. Replaceable in tests. */
   makeThumbnail: (file: File) => Promise<Blob | null> = createUploadThumbnail
 
-  private storage: FileShareStorage
+  private storage: GitDriveStorage
   private cache: MetaStore
   private loading = new Map<string, Promise<unknown>>()
   private persistTimer: ReturnType<typeof setTimeout> | null = null
@@ -113,7 +113,7 @@ export class Workspace {
   private chunkCache = new ChunkCache()
 
   private constructor(
-    storage: FileShareStorage,
+    storage: GitDriveStorage,
     cache: MetaStore,
     root: RootIndex,
     baseSha: string | null,
@@ -126,7 +126,7 @@ export class Workspace {
 
   /** In-memory workspace for unit tests (skips IndexedDB restore and remote sync). */
   static createTest(
-    storage: FileShareStorage,
+    storage: GitDriveStorage,
     root: RootIndex,
     cache: MetaStore,
     baseSha: string | null = 'base',
@@ -134,7 +134,7 @@ export class Workspace {
     return new Workspace(storage, cache, root, baseSha)
   }
 
-  static async open(storage: FileShareStorage, cache: MetaStore): Promise<Workspace> {
+  static async open(storage: GitDriveStorage, cache: MetaStore): Promise<Workspace> {
     const persisted = await loadWorkspace()
     if (persisted?.dirty && persisted.scope === cache.scope) {
       const ws = new Workspace(storage, cache, persisted.root, persisted.baseSha ?? null)
@@ -204,7 +204,7 @@ export class Workspace {
       if (!(error instanceof GitHubError && error.status === 404)) throw error
       root = emptyRoot()
       await this.storage.commit(
-        'Initialize FileShare storage',
+        'Initialize GitDrive storage',
         { texts: [{ path: METADATA_ROOT_PATH, content: JSON.stringify(root, null, 2) }] },
         head,
       )
@@ -792,7 +792,7 @@ export class Workspace {
     if (texts.length) parts.push(`${texts.length} metadata`)
     if (deletes.length) parts.push(`${deletes.length} deleted`)
     const newSha = await this.storage.commit(
-      `FileShare save: ${parts.join(', ') || 'sync'}`,
+      `GitDrive save: ${parts.join(', ') || 'sync'}`,
       { blobs, texts, deletes },
       this.baseSha,
     )

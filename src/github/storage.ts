@@ -44,7 +44,7 @@ export function emptyRoot(): RootIndex {
   }
 }
 
-export class FileShareStorage {
+export class GitDriveStorage {
   readonly client: GitHubClient
   private config: RepoConfig
   private head: { sha: string | null; at: number } | null = null
@@ -114,7 +114,7 @@ export class FileShareStorage {
       this.repo,
       METADATA_ROOT_PATH,
       JSON.stringify(root, null, 2),
-      'Initialize FileShare storage',
+      'Initialize GitDrive storage',
       this.branch,
     )
     this.treeByCommit.set(commitSha, treeSha)

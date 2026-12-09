@@ -233,14 +233,14 @@ export class StreamSession {
 }
 
 const BASE = import.meta.env.BASE_URL
-const STREAM_PATH = '__fileshare_stream/'
+const STREAM_PATH = '__gitdrive_stream/'
 const sessions = new Map<string, StreamSession>()
 let workerReady: Promise<boolean> | null = null
 
 function onWorkerMessage(event: MessageEvent) {
   const data = event.data as { type?: string; streamId?: string; range?: string | null }
   const port = event.ports[0]
-  if (data?.type !== 'fileshare-stream' || !port) return
+  if (data?.type !== 'gitdrive-stream' || !port) return
   const session = data.streamId ? sessions.get(data.streamId) : undefined
   if (!session) {
     port.postMessage({ unknown: true })

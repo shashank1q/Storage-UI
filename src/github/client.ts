@@ -70,11 +70,11 @@ export interface RawAttemptLog {
   error?: string
 }
 
-/** Dev-only record of chunk download attempts, readable as `window.__fileshareDownloads`. */
+/** Dev-only record of chunk download attempts, readable as `window.__gitdriveDownloads`. */
 function logRawAttempt(entry: RawAttemptLog) {
   if (!import.meta.env.DEV || typeof window === 'undefined') return
-  const w = window as Window & { __fileshareDownloads?: RawAttemptLog[] }
-  ;(w.__fileshareDownloads ??= []).push(entry)
+  const w = window as Window & { __gitdriveDownloads?: RawAttemptLog[] }
+  ;(w.__gitdriveDownloads ??= []).push(entry)
   const mb = (entry.bytesReceived / 1024 / 1024).toFixed(1)
   const label = `[download] ${entry.path} #${entry.attempt} ${entry.outcome} after ${(entry.elapsedMs / 1000).toFixed(1)}s, ${mb} MB`
   if (entry.outcome === 'failed') console.warn(label, entry)

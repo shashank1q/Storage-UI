@@ -5,6 +5,7 @@ import { DriveProvider } from './context/DriveContext'
 import { AuthScreen } from './components/auth/AuthScreen'
 import { Dashboard } from './components/drive/Dashboard'
 import { SettingsPage } from './components/settings/SettingsPage'
+import { HelpPage } from './components/help/HelpPage'
 import { Spinner } from './components/common/Spinner'
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -38,6 +39,7 @@ export default function App() {
     <AuthProvider>
       <Routes>
         <Route path="/auth" element={<AuthRoute />} />
+        <Route path="/help" element={<HelpPage />} />
         <Route
           path="/"
           element={

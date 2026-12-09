@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { FileShareStorage } from '../github/storage'
+import { GitDriveStorage } from '../github/storage'
 
 const config = { owner: 'me', repo: 'store', branch: 'main' }
 
 function storageWithFastRetry() {
-  const storage = new FileShareStorage('tok', config)
+  const storage = new GitDriveStorage('tok', config)
   storage.client.retryDelayMs = 0
   return storage
 }

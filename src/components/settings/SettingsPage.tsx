@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
 import { Spinner } from '../common/Spinner'
-import { ArrowLeftIcon, ChevronRightIcon, DriveIcon } from '../common/Icons'
+import { ArrowLeftIcon, ChevronRightIcon } from '../common/Icons'
+import { Logo } from '../common/Logo'
+import { APP_NAME } from '../../lib/constants'
 import { sanitizeErrorMessage } from '../../github/errors'
 
 export function SettingsPage() {
@@ -54,8 +56,8 @@ export function SettingsPage() {
             to="/"
             className="flex items-center gap-2 text-sm text-slate-600 hover:text-sky-700"
           >
-            <DriveIcon className="h-5 w-5 text-sky-600" />
-            FileShare
+            <Logo className="h-6 w-6" />
+            {APP_NAME}
             <ChevronRightIcon className="h-4 w-4 text-slate-300" />
             Settings
           </Link>

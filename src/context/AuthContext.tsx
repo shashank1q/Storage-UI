@@ -14,21 +14,21 @@ import {
 } from '../lib/db'
 import { clearSession, loadSession, saveSession } from '../lib/session'
 import { GitHubClient } from '../github/client'
-import { FileShareStorage } from '../github/storage'
+import { GitDriveStorage } from '../github/storage'
 import { sanitizeErrorMessage } from '../github/errors'
 import type { ConnectionTestResult, RepoConfig, StoredCredentials } from '../types'
 import { AuthContext, type AuthContextValue } from './auth-context'
 
 
 /** No network: the workspace's head lookup is the first (and validating) request. */
-function openStorage(token: string, config: RepoConfig): FileShareStorage {
-  return new FileShareStorage(token, config)
+function openStorage(token: string, config: RepoConfig): GitDriveStorage {
+  return new GitDriveStorage(token, config)
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
   const [stored, setStored] = useState<StoredCredentials | null>(null)
-  const [storage, setStorage] = useState<FileShareStorage | null>(null)
+  const [storage, setStorage] = useState<GitDriveStorage | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {

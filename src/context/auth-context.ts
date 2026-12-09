@@ -1,12 +1,12 @@
 import { createContext, useContext } from 'react'
-import type { FileShareStorage } from '../github/storage'
+import type { GitDriveStorage } from '../github/storage'
 import type { ConnectionTestResult, RepoConfig } from '../types'
 
 export interface AuthContextValue {
   ready: boolean
   hasCredentials: boolean
   unlocked: boolean
-  storage: FileShareStorage | null
+  storage: GitDriveStorage | null
   config: RepoConfig | null
   error: string | null
   setup: (params: {

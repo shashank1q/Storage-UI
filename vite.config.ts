@@ -7,12 +7,12 @@ import { defineConfig } from 'vitest/config'
  * GitHub Pages serves a project site at /<repo-name>/; the deploy workflow sets BASE_PATH to match.
  * Vercel serves the site at the domain root and sets VERCEL=1 during its builds.
  */
-const BASE = (process.env.BASE_PATH ?? (process.env.VERCEL ? '/' : '/fileshare-ui')).replace(/\/+$/, '')
+const BASE = (process.env.BASE_PATH ?? (process.env.VERCEL ? '/' : '/gitdrive')).replace(/\/+$/, '')
 
 /** Redirect /<base> → /<base>/ so Vite base path works on refresh. */
 function redirectBasePath(): Plugin {
   return {
-    name: 'redirect-fileshare-base',
+    name: 'redirect-gitdrive-base',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = req.url?.split('?')[0]

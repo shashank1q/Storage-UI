@@ -1,4 +1,6 @@
-export const APP_NAME = 'FileShare'
+export const APP_NAME = 'GitDrive'
+// Persistent names below keep their original "fileshare" spelling on purpose: renaming them would
+// orphan data that existing users already have (the .fileshare/ folder in their repo, saved credentials).
 export const DB_NAME = 'fileshare-db'
 export const DB_VERSION = 2
 

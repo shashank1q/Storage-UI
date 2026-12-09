@@ -7,9 +7,10 @@ import { FileBrowser } from './FileBrowser'
 import { UploadPanel } from './UploadPanel'
 import { Dialogs } from './Dialogs'
 import { Spinner } from '../common/Spinner'
+import { Logo } from '../common/Logo'
+import { APP_NAME } from '../../lib/constants'
 import {
   CloseIcon,
-  DriveIcon,
   GridIcon,
   ListIcon,
   LogoutIcon,
@@ -113,12 +114,10 @@ export function Dashboard() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-7xl items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           <div className="flex shrink-0 items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-600 text-white">
-              <DriveIcon className="h-5 w-5" />
-            </div>
+            <Logo className="h-9 w-9 shrink-0" />
             <div className="hidden md:block">
               <p className="font-display text-lg font-semibold leading-none text-slate-900">
-                FileShare
+                {APP_NAME}
               </p>
               <p className="mt-0.5 max-w-56 truncate text-[11px] text-slate-500">
                 {config ? `${config.owner}/${config.repo}` : ''}

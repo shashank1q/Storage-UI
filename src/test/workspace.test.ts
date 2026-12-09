@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { CommitChanges, FileShareStorage } from '../github/storage'
+import type { CommitChanges, GitDriveStorage } from '../github/storage'
 import type { FileMeta, FolderMeta, RootIndex } from '../types'
 import { METADATA_ROOT_PATH } from '../lib/constants'
 
@@ -117,7 +117,7 @@ function createMockStorage(seed?: {
   }
 
   return {
-    storage: storage as unknown as FileShareStorage,
+    storage: storage as unknown as GitDriveStorage,
     mock: storage,
     commits,
     folders,
@@ -282,7 +282,7 @@ describe('Workspace local-first operations', () => {
 
     expect(commits).toHaveLength(1)
     const { message, changes, parent } = commits[0]!
-    expect(message).toMatch(/^FileShare save:/)
+    expect(message).toMatch(/^GitDrive save:/)
     expect(parent).toBe('sha-1')
     expect(mock.createBlobFromArrayBuffer).toHaveBeenCalledTimes(1)
     expect(changes.blobs!.map((b) => b.path)).toEqual(['data/file_save/chunk_001.part'])

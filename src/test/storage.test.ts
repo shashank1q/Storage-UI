@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GitHubClient } from '../github/client'
-import { FileShareStorage } from '../github/storage'
+import { GitDriveStorage } from '../github/storage'
 import { GitHubError } from '../github/errors'
 
 const config = { owner: 'me', repo: 'store', branch: 'main' }
@@ -34,7 +34,7 @@ function installFetch(handler: (call: Call) => Response | Promise<Response>) {
   return calls
 }
 
-describe('FileShareStorage API usage', () => {
+describe('GitDriveStorage API usage', () => {
   beforeEach(() => {
     vi.useRealTimers()
   })
@@ -45,7 +45,7 @@ describe('FileShareStorage API usage', () => {
 
   it('memoizes the branch head and shares concurrent lookups', async () => {
     const calls = installFetch(() => json({ object: { sha: HEAD } }))
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
 
     const [a, b] = await Promise.all([storage.getHeadSha(), storage.getHeadSha()])
     await storage.getHeadSha()
@@ -61,13 +61,13 @@ describe('FileShareStorage API usage', () => {
 
   it('reports an empty repository as a null head', async () => {
     installFetch(() => json({ message: 'Git Repository is empty.' }, 409))
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
     expect(await storage.getHeadSha()).toBeNull()
   })
 
   it('does not treat a missing repository as empty', async () => {
     installFetch(() => json({ message: 'Not Found' }, 404))
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
     await expect(storage.getHeadSha()).rejects.toBeInstanceOf(GitHubError)
   })
 
@@ -77,7 +77,7 @@ describe('FileShareStorage API usage', () => {
         ? json({ object: { sha: HEAD } })
         : json({ id: 'f1', name: 'Docs', folder_ids: [], file_ids: [] }),
     )
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
     await storage.getHeadSha()
 
     const [a, b] = await Promise.all([storage.getFolder('f1'), storage.getFolder('f1')])
@@ -92,7 +92,7 @@ describe('FileShareStorage API usage', () => {
 
   it('falls back to revalidating branch reads before the head is known', async () => {
     const calls = installFetch(() => json({ version: 1, folder_ids: [], file_ids: [] }))
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
     await storage.getRoot()
     expect(calls[0]!.url).toContain('ref=main')
     expect(calls[0]!.cache).toBe('no-cache')
@@ -106,7 +106,7 @@ describe('FileShareStorage API usage', () => {
       if (call.url.includes('/git/refs/heads/main')) return json({ object: { sha: 'b'.repeat(40) } })
       return json({}, 500)
     })
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
 
     const sha = await storage.commit(
       'save',
@@ -149,7 +149,7 @@ describe('FileShareStorage API usage', () => {
       }
       return json({ object: { sha: next } })
     })
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
     await storage.bootstrapEmptyRepo()
     calls.length = 0
 
@@ -164,7 +164,7 @@ describe('FileShareStorage API usage', () => {
       if (call.url.endsWith('/git/commits')) return json({ sha: 'd'.repeat(40) })
       return json({ message: 'Update is not a fast forward' }, 422)
     })
-    const storage = new FileShareStorage('tok', config)
+    const storage = new GitDriveStorage('tok', config)
 
     await expect(
       storage.commit('save', { texts: [{ path: 'a', content: '1' }] }, HEAD),

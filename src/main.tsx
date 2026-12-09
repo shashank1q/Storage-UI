@@ -7,9 +7,9 @@ import './index.css'
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 // Restore path after GitHub Pages 404.html redirect
-const redirect = sessionStorage.getItem('fileshare-redirect')
+const redirect = sessionStorage.getItem('gitdrive-redirect')
 if (redirect) {
-  sessionStorage.removeItem('fileshare-redirect')
+  sessionStorage.removeItem('gitdrive-redirect')
   if (redirect.startsWith(basename)) {
     history.replaceState(null, '', redirect)
   }

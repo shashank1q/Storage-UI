@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
-import { DriveIcon } from '../common/Icons'
+import { APP_NAME } from '../../lib/constants'
+import { Logo } from '../common/Logo'
 import { Spinner } from '../common/Spinner'
 import { sanitizeErrorMessage } from '../../github/errors'
 
@@ -93,11 +95,9 @@ export function AuthScreen() {
       {/* Brand panel — desktop */}
       <aside className="relative hidden w-[38%] max-w-md flex-col justify-between border-r border-slate-200/80 bg-white/60 px-8 py-8 backdrop-blur-sm lg:flex xl:px-12">
         <div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-lg shadow-sky-600/25">
-            <DriveIcon className="h-7 w-7" />
-          </div>
+          <Logo className="h-14 w-14 shadow-lg shadow-sky-600/25 rounded-2xl" />
           <h1 className="font-display mt-6 text-4xl font-semibold tracking-tight text-slate-900">
-            FileShare
+            {APP_NAME}
           </h1>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-600">
             Private file storage powered by your GitHub repository. Files stay
@@ -111,11 +111,16 @@ export function AuthScreen() {
           </li>
           <li className="flex gap-2">
             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-            Large files split into 25&nbsp;MB chunks automatically
+            Large files split into 16&nbsp;MB chunks automatically
           </li>
           <li className="flex gap-2">
             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
             Fine-grained PAT — one private repo only
+          </li>
+          <li>
+            <Link to="/help" className="font-medium text-sky-700 hover:underline">
+              New here? Read the setup guide →
+            </Link>
           </li>
         </ul>
       </aside>
@@ -124,12 +129,10 @@ export function AuthScreen() {
       <div className="relative flex flex-1 flex-col justify-center px-4 py-6 sm:px-8 lg:px-10 xl:px-16">
         {/* Mobile brand */}
         <div className="mb-5 flex items-center gap-3 lg:hidden">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 text-white shadow-md shadow-sky-600/20">
-            <DriveIcon className="h-5 w-5" />
-          </div>
+          <Logo className="h-10 w-10 shrink-0" />
           <div>
             <h1 className="font-display text-xl font-semibold text-slate-900">
-              FileShare
+              {APP_NAME}
             </h1>
             <p className="text-xs text-slate-500">
               Private storage via your GitHub repo
@@ -174,6 +177,9 @@ export function AuthScreen() {
                   >
                     Reconfigure
                   </button>
+                  <Link to="/help" className="hover:text-sky-700">
+                    Help
+                  </Link>
                   <button
                     type="button"
                     className="hover:text-red-600"
@@ -195,6 +201,12 @@ export function AuthScreen() {
                       repo before connecting.
                     </p>
                   </div>
+                  <Link
+                    to="/help"
+                    className="shrink-0 text-sm font-medium text-sky-700 hover:underline"
+                  >
+                    Need help? Setup guide
+                  </Link>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -209,6 +221,7 @@ export function AuthScreen() {
                       onChange={setPassword}
                       autoComplete="new-password"
                       autoFocus
+                      hint="At least 8 characters. Not your GitHub password. It can't be recovered."
                     />
                     <Field
                       label="Confirm password"
@@ -216,6 +229,7 @@ export function AuthScreen() {
                       value={confirmPassword}
                       onChange={setConfirmPassword}
                       autoComplete="new-password"
+                      hint="Type the same password again."
                     />
                   </section>
 
@@ -230,25 +244,29 @@ export function AuthScreen() {
                       onChange={setToken}
                       autoComplete="off"
                       placeholder="github_pat_..."
+                      hint="Needs Contents: Read and write on this one repository."
                     />
                     <Field
                       label="Username or organization"
                       value={owner}
                       onChange={setOwner}
                       placeholder="your-username"
+                      hint="The owner in github.com/owner/repo."
                     />
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_7rem]">
                       <Field
                         label="Private repository"
                         value={repo}
                         onChange={setRepo}
-                        placeholder="fileshare-storage"
+                        placeholder="my-drive"
+                        hint="Name only, not the URL. Must exist and be private."
                       />
                       <Field
                         label="Branch"
                         value={branch}
                         onChange={setBranch}
                         placeholder="main"
+                        hint="Usually main."
                       />
                     </div>
                   </section>
@@ -308,6 +326,7 @@ function Field({
   placeholder,
   autoComplete,
   autoFocus,
+  hint,
 }: {
   label: string
   value: string
@@ -316,6 +335,7 @@ function Field({
   placeholder?: string
   autoComplete?: string
   autoFocus?: boolean
+  hint?: string
 }) {
   return (
     <div>
@@ -332,6 +352,7 @@ function Field({
         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none ring-sky-500 focus:ring-2"
         required
       />
+      {hint && <p className="mt-1 text-xs leading-snug text-slate-500">{hint}</p>}
     </div>
   )
 }

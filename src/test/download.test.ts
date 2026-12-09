@@ -1,6 +1,6 @@
 import { webcrypto } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { FileShareStorage } from '../github/storage'
+import type { GitDriveStorage } from '../github/storage'
 import { Sha256Stream } from '../lib/sha256-stream'
 import type { FileMeta } from '../types'
 import type { Workspace } from '../services/workspace'
@@ -96,7 +96,7 @@ describe('download delivery', () => {
 
     const updates: string[] = []
     await downloadFile(
-      {} as FileShareStorage,
+      {} as GitDriveStorage,
       fileMeta(parts),
       (item) => updates.push(item.status),
       {
@@ -141,7 +141,7 @@ describe('download delivery', () => {
     } as unknown as Workspace
 
     const written: number[] = []
-    await downloadFile({} as FileShareStorage, meta, () => {}, {
+    await downloadFile({} as GitDriveStorage, meta, () => {}, {
       workspace,
       writable: {
         write: async (data: ArrayBuffer) => {
@@ -178,7 +178,7 @@ describe('download delivery', () => {
 
     const seen: Array<{ loaded: number; progress: number }> = []
     await downloadFile(
-      {} as FileShareStorage,
+      {} as GitDriveStorage,
       meta,
       (item) => seen.push({ loaded: item.loadedBytes, progress: item.progress }),
       { workspace },
@@ -206,7 +206,7 @@ describe('download delivery', () => {
     } as unknown as Workspace
 
     await expect(
-      downloadFile({} as FileShareStorage, fileMeta(parts), () => {}, { workspace }),
+      downloadFile({} as GitDriveStorage, fileMeta(parts), () => {}, { workspace }),
     ).rejects.toThrow('boom')
     expect(signals.length).toBeGreaterThan(1)
     expect(signals.every((s) => s.aborted)).toBe(true)
@@ -234,7 +234,7 @@ describe('download delivery', () => {
     const updates: string[] = []
     await expect(
       downloadFile(
-        {} as FileShareStorage,
+        {} as GitDriveStorage,
         fileMeta(parts),
         (item) => updates.push(item.status),
         {
@@ -269,7 +269,7 @@ describe('download delivery', () => {
 
     await expect(
       downloadFile(
-        {} as FileShareStorage,
+        {} as GitDriveStorage,
         meta,
         () => {},
         {
@@ -316,7 +316,7 @@ describe('download delivery', () => {
       body: { appendChild: () => {} },
     })
 
-    await downloadFile({} as FileShareStorage, fileMeta(parts), () => {}, {
+    await downloadFile({} as GitDriveStorage, fileMeta(parts), () => {}, {
       workspace: workspaceFor(parts),
     })
 

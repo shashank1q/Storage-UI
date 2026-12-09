@@ -1,4 +1,4 @@
-# FileShare
+# GitDrive
 
 Frontend-only file storage and sharing app that uses **your private GitHub repository** as the storage backend. Hosted on GitHub Pages; all processing happens in the browser.
 
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL Vite prints (use the `/fileshare-ui/` base path, e.g. `http://localhost:5173/fileshare-ui/`).
+Open the local URL Vite prints (use the `/gitdrive/` base path, e.g. `http://localhost:5173/gitdrive/`).
 
 ```bash
 npm test
@@ -28,11 +28,11 @@ npm run build
 
 ## GitHub setup (per user)
 
-1. Create a **private** repository (e.g. `fileshare-storage`).
+1. Create a **private** repository (e.g. `my-drive`).
 2. Create a **fine-grained Personal Access Token**:
    - Repository access: only that storage repository
    - Permissions: **Contents** (read/write), **Metadata** (read-only)
-3. Open FileShare, set an application password, and enter token + owner + repo + branch.
+3. Open GitDrive, set an application password, and enter token + owner + repo + branch. The in-app guide at `/help` explains every field step by step.
 
 ## Security notes
 
@@ -52,6 +52,8 @@ npm run build
 Import the repo in Vercel. `vercel.json` sets the Vite build, the `dist` output and the SPA rewrite, and the build serves the app from `/` automatically (Vercel sets `VERCEL=1`).
 
 ## Repository layout (storage)
+
+The `.fileshare/` folder name is kept from before the project was renamed to GitDrive, so existing drives keep working.
 
 ```text
 .fileshare/

@@ -31,7 +31,7 @@ export interface WorkspacePersist {
   updated_at: string
 }
 
-interface FileShareDB extends DBSchema {
+interface GitDriveDB extends DBSchema {
   credentials: {
     key: string
     value: StoredCredentials
@@ -54,11 +54,11 @@ interface FileShareDB extends DBSchema {
   }
 }
 
-let dbPromise: Promise<IDBPDatabase<FileShareDB>> | null = null
+let dbPromise: Promise<IDBPDatabase<GitDriveDB>> | null = null
 
 function getDB() {
   if (!dbPromise) {
-    dbPromise = openDB<FileShareDB>(DB_NAME, DB_VERSION, {
+    dbPromise = openDB<GitDriveDB>(DB_NAME, DB_VERSION, {
       upgrade(db) {
         if (!db.objectStoreNames.contains('credentials')) {
           db.createObjectStore('credentials')

@@ -1,5 +1,5 @@
 import { Sha256Stream } from '../lib/sha256-stream'
-import { FileShareStorage } from '../github/storage'
+import { GitDriveStorage } from '../github/storage'
 import { sanitizeErrorMessage } from '../github/errors'
 import type { Workspace } from './workspace'
 import type { DownloadItem, FileMeta } from '../types'
@@ -64,7 +64,7 @@ export async function chooseDownloadSink(
 }
 
 export async function downloadFile(
-  storage: FileShareStorage,
+  storage: GitDriveStorage,
   fileMeta: FileMeta,
   onProgress: DownloadProgressCallback,
   options?: {
