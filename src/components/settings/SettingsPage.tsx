@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/auth-context'
 import { Spinner } from '../common/Spinner'
-import { ChevronRightIcon, DriveIcon } from '../common/Icons'
+import { ArrowLeftIcon, ChevronRightIcon, DriveIcon } from '../common/Icons'
 import { sanitizeErrorMessage } from '../../github/errors'
 
 export function SettingsPage() {
@@ -41,6 +41,15 @@ export function SettingsPage() {
     <div className="min-h-dvh bg-slate-50">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-3 py-3 sm:px-6">
+          <Link
+            to="/"
+            title="Back to My Drive"
+            aria-label="Back to My Drive"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 shadow-sm hover:border-sky-300 hover:text-sky-700"
+          >
+            <ArrowLeftIcon className="h-4 w-4" />
+            <span className="hidden sm:inline">Back</span>
+          </Link>
           <Link
             to="/"
             className="flex items-center gap-2 text-sm text-slate-600 hover:text-sky-700"
